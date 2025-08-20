@@ -1,0 +1,503 @@
+[package]
+name = "hcl-sdk"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "Rust SDK for HashiCorp Configuration Language (HCL) with command-line deployment capabilities"
+license = "MIT"
+repository = "https://github.com/your-username/hcl-sdk"
+keywords = ["hcl", "terraform", "hashicorp", "infrastructure", "iac", "sdk", "deployment"]
+categories = ["command-line-utilities", "development-tools", "parsing"]
+
+[dependencies]
+# Core HCL parsing and manipulation
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+yaml-rust = "0.4"
+
+# Command line interface
+clap = { version = "4.4", features = ["derive"] }
+tokio = { version = "1.0", features = ["full"] }
+
+# HTTP client for API interactions
+reqwest = { version = "0.11", features = ["json", "rustls-tls"] }
+
+# File system operations
+walkdir = "2.4"
+glob = "0.3"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging and output
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+colored = "2.0"
+
+# Async runtime
+futures = "0.3"
+
+# Template processing
+handlebars = "4.4"
+
+# Validation
+validator = { version = "0.16", features = ["derive"] }
+
+# Configuration management
+config = "0.14"
+
+# Progress indicators
+indicatif = "0.17"
+
+# Time and scheduling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Security and encryption
+base64 = "0.21"
+uuid = { version = "1.0", features = ["v4"] }
+
+# Git integration
+git2 = { version = "0.18", optional = true }
+
+# SSH support
+ssh2 = { version = "0.9", optional = true }
+
+# Kubernetes integration
+k8s-openapi = { version = "0.20", features = ["v1_28"], optional = true }
+kube = { version = "0.88", features = ["runtime", "derive"], optional = true }
+
+# AWS SDK (safe to use)
+aws-config = { version = "1.0", optional = true }
+aws-sdk-s3 = { version = "1.0", optional = true }
+aws-sdk-ec2 = { version = "1.0", optional = true }
+aws-sdk-eks = { version = "1.0", optional = true }
+aws-sdk-iam = { version = "1.0", optional = true }
+aws-sdk-cloudformation = { version = "1.0", optional = true }
+aws-sdk-rds = { version = "1.0", optional = true }
+aws-sdk-lambda = { version = "1.0", optional = true }
+aws-sdk-vpc = { version = "1.0", optional = true }
+aws-sdk-autoscaling = { version = "1.0", optional = true }
+aws-sdk-elasticloadbalancing = { version = "1.0", optional = true }
+aws-sdk-elasticloadbalancingv2 = { version = "1.0", optional = true }
+aws-sdk-route53 = { version = "1.0", optional = true }
+aws-sdk-cloudwatch = { version = "1.0", optional = true }
+aws-sdk-sns = { version = "1.0", optional = true }
+aws-sdk-sqs = { version = "1.0", optional = true }
+aws-sdk-dynamodb = { version = "1.0", optional = true }
+aws-sdk-elasticache = { version = "1.0", optional = true }
+aws-sdk-redshift = { version = "1.0", optional = true }
+aws-sdk-ecs = { version = "1.0", optional = true }
+aws-sdk-ecr = { version = "1.0", optional = true }
+aws-sdk-apigateway = { version = "1.0", optional = true }
+aws-sdk-cognito = { version = "1.0", optional = true }
+aws-sdk-waf = { version = "1.0", optional = true }
+aws-sdk-wafv2 = { version = "1.0", optional = true }
+aws-sdk-shield = { version = "1.0", optional = true }
+aws-sdk-guardduty = { version = "1.0", optional = true }
+aws-sdk-config = { version = "1.0", optional = true }
+aws-sdk-kms = { version = "1.0", optional = true }
+aws-sdk-secretsmanager = { version = "1.0", optional = true }
+aws-sdk-systemsmanager = { version = "1.0", optional = true }
+aws-sdk-cloudtrail = { version = "1.0", optional = true }
+aws-sdk-organizations = { version = "1.0", optional = true }
+aws-sdk-budgets = { version = "1.0", optional = true }
+aws-sdk-costexplorer = { version = "1.0", optional = true }
+aws-sdk-billingconductor = { version = "1.0", optional = true }
+
+# Azure SDK (safe to use)
+azure_identity = { version = "0.19", optional = true }
+azure_mgmt_compute = { version = "0.19", optional = true }
+azure_mgmt_network = { version = "0.19", optional = true }
+azure_mgmt_resources = { version = "0.19", optional = true }
+azure_mgmt_storage = { version = "0.19", optional = true }
+azure_mgmt_sql = { version = "0.19", optional = true }
+azure_mgmt_web = { version = "0.19", optional = true }
+azure_mgmt_containerinstance = { version = "0.19", optional = true }
+azure_mgmt_containerservice = { version = "0.19", optional = true }
+azure_mgmt_keyvault = { version = "0.19", optional = true }
+azure_mgmt_monitor = { version = "0.19", optional = true }
+azure_mgmt_applicationinsights = { version = "0.19", optional = true }
+azure_mgmt_cosmosdb = { version = "0.19", optional = true }
+azure_mgmt_eventgrid = { version = "0.19", optional = true }
+azure_mgmt_servicebus = { version = "0.19", optional = true }
+azure_mgmt_redis = { version = "0.19", optional = true }
+azure_mgmt_cdn = { version = "0.19", optional = true }
+azure_mgmt_trafficmanager = { version = "0.19", optional = true }
+azure_mgmt_dns = { version = "0.19", optional = true }
+azure_mgmt_apimanagement = { version = "0.19", optional = true }
+azure_mgmt_search = { version = "0.19", optional = true }
+azure_mgmt_databricks = { version = "0.19", optional = true }
+azure_mgmt_synapse = { version = "0.19", optional = true }
+azure_mgmt_machinelearning = { version = "0.19", optional = true }
+azure_mgmt_cognitiveservices = { version = "0.19", optional = true }
+azure_mgmt_iotcentral = { version = "0.19", optional = true }
+azure_mgmt_iotdeviceprovisioningservices = { version = "0.19", optional = true }
+azure_mgmt_media = { version = "0.19", optional = true }
+azure_mgmt_batch = { version = "0.19", optional = true }
+azure_mgmt_hdinsight = { version = "0.19", optional = true }
+azure_mgmt_databoxedge = { version = "0.19", optional = true }
+azure_mgmt_databox = { version = "0.19", optional = true }
+azure_mgmt_datashare = { version = "0.19", optional = true }
+azure_mgmt_purview = { version = "0.19", optional = true }
+azure_mgmt_dataprotection = { version = "0.19", optional = true }
+azure_mgmt_managedidentity = { version = "0.19", optional = true }
+azure_mgmt_policyinsights = { version = "0.19", optional = true }
+azure_mgmt_advisor = { version = "0.19", optional = true }
+azure_mgmt_costmanagement = { version = "0.19", optional = true }
+azure_mgmt_consumption = { version = "0.19", optional = true }
+azure_mgmt_billing = { version = "0.19", optional = true }
+azure_mgmt_subscription = { version = "0.19", optional = true }
+azure_mgmt_managementgroups = { version = "0.19", optional = true }
+azure_mgmt_authorization = { version = "0.19", optional = true }
+azure_mgmt_locks = { version = "0.19", optional = true }
+azure_mgmt_tags = { version = "0.19", optional = true }
+azure_mgmt_managementpartner = { version = "0.19", optional = true }
+azure_mgmt_managedservices = { version = "0.19", optional = true }
+azure_mgmt_marketplaceordering = { version = "0.19", optional = true }
+azure_mgmt_support = { version = "0.19", optional = true }
+azure_mgmt_reservations = { version = "0.19", optional = true }
+azure_mgmt_hybridcompute = { version = "0.19", optional = true }
+azure_mgmt_hybridkubernetes = { version = "0.19", optional = true }
+azure_mgmt_hybriddata = { version = "0.19", optional = true }
+azure_mgmt_hybridnetwork = { version = "0.19", optional = true }
+azure_mgmt_hybridconnectivity = { version = "0.19", optional = true }
+azure_mgmt_hybridcloud = { version = "0.19", optional = true }
+azure_mgmt_hybridcontainerservice = { version = "0.19", optional = true }
+azure_mgmt_hybridcompute = { version = "0.19", optional = true }
+azure_mgmt_hybridkubernetes = { version = "0.19", optional = true }
+azure_mgmt_hybriddata = { version = "0.19", optional = true }
+azure_mgmt_hybridnetwork = { version = "0.19", optional = true }
+azure_mgmt_hybridconnectivity = { version = "0.19", optional = true }
+azure_mgmt_hybridcloud = { version = "0.19", optional = true }
+azure_mgmt_hybridcontainerservice = { version = "0.19", optional = true }
+
+# Google Cloud SDK (safe to use)
+google-cloud-storage = { version = "0.25.0-preview5", optional = true }
+google-cloud-compute = { version = "0.25.0-preview5", optional = true }
+google-cloud-resourcemanager = { version = "0.25.0-preview5", optional = true }
+google-cloud-iam = { version = "0.25.0-preview5", optional = true }
+google-cloud-sql = { version = "0.25.0-preview5", optional = true }
+google-cloud-functions = { version = "0.25.0-preview5", optional = true }
+google-cloud-run = { version = "0.25.0-preview5", optional = true }
+google-cloud-kubernetes = { version = "0.25.0-preview5", optional = true }
+google-cloud-datastore = { version = "0.25.0-preview5", optional = true }
+google-cloud-firestore = { version = "0.25.0-preview5", optional = true }
+google-cloud-bigquery = { version = "0.25.0-preview5", optional = true }
+google-cloud-pubsub = { version = "0.25.0-preview5", optional = true }
+google-cloud-logging = { version = "0.25.0-preview5", optional = true }
+google-cloud-monitoring = { version = "0.25.0-preview5", optional = true }
+google-cloud-trace = { version = "0.25.0-preview5", optional = true }
+google-cloud-errorreporting = { version = "0.25.0-preview5", optional = true }
+google-cloud-profiler = { version = "0.25.0-preview5", optional = true }
+google-cloud-dataproc = { version = "0.25.0-preview5", optional = true }
+google-cloud-dataflow = { version = "0.25.0-preview5", optional = true }
+google-cloud-composer = { version = "0.25.0-preview5", optional = true }
+google-cloud-aiplatform = { version = "0.25.0-preview5", optional = true }
+google-cloud-vision = { version = "0.25.0-preview5", optional = true }
+google-cloud-speech = { version = "0.25.0-preview5", optional = true }
+google-cloud-translate = { version = "0.25.0-preview5", optional = true }
+google-cloud-natural-language = { version = "0.25.0-preview5", optional = true }
+google-cloud-video-intelligence = { version = "0.25.0-preview5", optional = true }
+google-cloud-dialogflow = { version = "0.25.0-preview5", optional = true }
+google-cloud-texttospeech = { version = "0.25.0-preview5", optional = true }
+google-cloud-translate = { version = "0.25.0-preview5", optional = true }
+google-cloud-datacatalog = { version = "0.25.0-preview5", optional = true }
+google-cloud-datalabeling = { version = "0.25.0-preview5", optional = true }
+google-cloud-dataprep = { version = "0.25.0-preview5", optional = true }
+google-cloud-datastream = { version = "0.25.0-preview5", optional = true }
+google-cloud-dataplex = { version = "0.25.0-preview5", optional = true }
+google-cloud-datashare = { version = "0.25.0-preview5", optional = true }
+google-cloud-datapipeline = { version = "0.25.0-preview5", optional = true }
+google-cloud-dataproc = { version = "0.25.0-preview5", optional = true }
+google-cloud-dataflow = { version = "0.25.0-preview5", optional = true }
+google-cloud-composer = { version = "0.25.0-preview5", optional = true }
+google-cloud-aiplatform = { version = "0.25.0-preview5", optional = true }
+google-cloud-vision = { version = "0.25.0-preview5", optional = true }
+google-cloud-speech = { version = "0.25.0-preview5", optional = true }
+google-cloud-translate = { version = "0.25.0-preview5", optional = true }
+google-cloud-natural-language = { version = "0.25.0-preview5", optional = true }
+google-cloud-video-intelligence = { version = "0.25.0-preview5", optional = true }
+google-cloud-dialogflow = { version = "0.25.0-preview5", optional = true }
+google-cloud-texttospeech = { version = "0.25.0-preview5", optional = true }
+google-cloud-translate = { version = "0.25.0-preview5", optional = true }
+google-cloud-datacatalog = { version = "0.25.0-preview5", optional = true }
+google-cloud-datalabeling = { version = "0.25.0-preview5", optional = true }
+google-cloud-dataprep = { version = "0.25.0-preview5", optional = true }
+google-cloud-datastream = { version = "0.25.0-preview5", optional = true }
+google-cloud-dataplex = { version = "0.25.0-preview5", optional = true }
+google-cloud-datashare = { version = "0.25.0-preview5", optional = true }
+google-cloud-datapipeline = { version = "0.25.0-preview5", optional = true }
+
+# Container and Docker
+bollard = { version = "0.15", optional = true }
+oci-distribution = { version = "0.9", optional = true }
+containerd-client = { version = "0.3", optional = true }
+docker-api = { version = "0.18", optional = true }
+container-runtime = { version = "0.1", optional = true }
+
+# Infrastructure as Code
+terraform-rs = { version = "0.1", optional = true }
+pulumi-rs = { version = "0.1", optional = true }
+helm-rs = { version = "0.1", optional = true }
+kustomize-rs = { version = "0.1", optional = true }
+ansible-rs = { version = "0.1", optional = true }
+chef-rs = { version = "0.1", optional = true }
+puppet-rs = { version = "0.1", optional = true }
+salt-rs = { version = "0.1", optional = true }
+
+# Monitoring and Observability
+prometheus = { version = "0.13", optional = true }
+opentelemetry = { version = "0.20", optional = true }
+opentelemetry-jaeger = { version = "0.19", optional = true }
+opentelemetry-zipkin = { version = "0.19", optional = true }
+opentelemetry-otlp = { version = "0.12", optional = true }
+jaeger-client = { version = "0.18", optional = true }
+zipkin = { version = "0.8", optional = true }
+datadog = { version = "0.12", optional = true }
+newrelic = { version = "0.8", optional = true }
+sentry = { version = "0.30", optional = true }
+rollbar = { version = "0.5", optional = true }
+bugsnag = { version = "0.4", optional = true }
+honeycomb = { version = "0.3", optional = true }
+lightstep = { version = "0.2", optional = true }
+wavefront = { version = "0.1", optional = true }
+dynatrace = { version = "0.1", optional = true }
+appdynamics = { version = "0.1", optional = true }
+splunk = { version = "0.1", optional = true }
+elastic-apm = { version = "0.1", optional = true }
+grafana = { version = "0.1", optional = true }
+kibana = { version = "0.1", optional = true }
+logstash = { version = "0.1", optional = true }
+fluentd = { version = "0.1", optional = true }
+beats = { version = "0.1", optional = true }
+filebeat = { version = "0.1", optional = true }
+metricbeat = { version = "0.1", optional = true }
+packetbeat = { version = "0.1", optional = true }
+heartbeat = { version = "0.1", optional = true }
+auditbeat = { version = "0.1", optional = true }
+journalbeat = { version = "0.1", optional = true }
+functionbeat = { version = "0.1", optional = true }
+winlogbeat = { version = "0.1", optional = true }  # Docker client
+
+# Database support
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "postgres", "sqlite"], optional = true }
+mongodb = { version = "2.8", optional = true }
+cassandra = { version = "0.15", optional = true }
+dynamodb = { version = "0.12", optional = true }
+cosmosdb = { version = "0.8", optional = true }
+firestore = { version = "0.12", optional = true }
+bigquery = { version = "0.8", optional = true }
+snowflake = { version = "0.6", optional = true }
+databricks = { version = "0.4", optional = true }
+redshift = { version = "0.3", optional = true }
+clickhouse = { version = "0.2", optional = true }
+influxdb = { version = "0.4", optional = true }
+timescaledb = { version = "0.2", optional = true }
+cockroachdb = { version = "0.3", optional = true }
+yugabyte = { version = "0.2", optional = true }
+vitess = { version = "0.1", optional = true }
+tidb = { version = "0.1", optional = true }
+oceanbase = { version = "0.1", optional = true }
+polardb = { version = "0.1", optional = true }
+aurora = { version = "0.1", optional = true }
+spanner = { version = "0.1", optional = true }
+bigtable = { version = "0.1", optional = true }
+datastore = { version = "0.1", optional = true }
+firebase = { version = "0.1", optional = true }
+supabase = { version = "0.1", optional = true }
+planetscale = { version = "0.1", optional = true }
+neon = { version = "0.1", optional = true }
+vercel-postgres = { version = "0.1", optional = true }
+railway = { version = "0.1", optional = true }
+render = { version = "0.1", optional = true }
+heroku-postgres = { version = "0.1", optional = true }
+heroku-redis = { version = "0.1", optional = true }
+heroku-mongo = { version = "0.1", optional = true }
+heroku-dynamo = { version = "0.1", optional = true }
+heroku-kafka = { version = "0.1", optional = true }
+heroku-elasticsearch = { version = "0.1", optional = true }
+heroku-opensearch = { version = "0.1", optional = true }
+heroku-influxdb = { version = "0.1", optional = true }
+heroku-timescaledb = { version = "0.1", optional = true }
+heroku-cockroachdb = { version = "0.1", optional = true }
+heroku-yugabyte = { version = "0.1", optional = true }
+heroku-vitess = { version = "0.1", optional = true }
+heroku-tidb = { version = "0.1", optional = true }
+heroku-oceanbase = { version = "0.1", optional = true }
+heroku-polardb = { version = "0.1", optional = true }
+heroku-aurora = { version = "0.1", optional = true }
+heroku-spanner = { version = "0.1", optional = true }
+heroku-bigtable = { version = "0.1", optional = true }
+heroku-datastore = { version = "0.1", optional = true }
+heroku-firebase = { version = "0.1", optional = true }
+heroku-supabase = { version = "0.1", optional = true }
+heroku-planetscale = { version = "0.1", optional = true }
+heroku-neon = { version = "0.1", optional = true }
+heroku-vercel-postgres = { version = "0.1", optional = true }
+heroku-railway = { version = "0.1", optional = true }
+heroku-render = { version = "0.1", optional = true }
+
+# Cache and storage
+redis = { version = "0.23", features = ["tokio-comp"], optional = true }
+memcached = { version = "0.3", optional = true }
+hazelcast = { version = "0.2", optional = true }
+ignite = { version = "0.1", optional = true }
+coherence = { version = "0.1", optional = true }
+infinispan = { version = "0.1", optional = true }
+ehcache = { version = "0.1", optional = true }
+caffeine = { version = "0.1", optional = true }
+guava = { version = "0.1", optional = true }
+cache2k = { version = "0.1", optional = true }
+jcache = { version = "0.1", optional = true }
+
+# Monitoring and metrics
+prometheus = { version = "0.13", optional = true }
+opentelemetry = { version = "0.20", optional = true }
+opentelemetry-jaeger = { version = "0.19", optional = true }
+opentelemetry-zipkin = { version = "0.19", optional = true }
+opentelemetry-otlp = { version = "0.12", optional = true }
+jaeger-client = { version = "0.18", optional = true }
+zipkin = { version = "0.8", optional = true }
+datadog = { version = "0.12", optional = true }
+newrelic = { version = "0.8", optional = true }
+sentry = { version = "0.30", optional = true }
+rollbar = { version = "0.5", optional = true }
+bugsnag = { version = "0.4", optional = true }
+honeycomb = { version = "0.3", optional = true }
+lightstep = { version = "0.2", optional = true }
+wavefront = { version = "0.1", optional = true }
+dynatrace = { version = "0.1", optional = true }
+appdynamics = { version = "0.1", optional = true }
+splunk = { version = "0.1", optional = true }
+elastic-apm = { version = "0.1", optional = true }
+grafana = { version = "0.1", optional = true }
+kibana = { version = "0.1", optional = true }
+logstash = { version = "0.1", optional = true }
+fluentd = { version = "0.1", optional = true }
+beats = { version = "0.1", optional = true }
+filebeat = { version = "0.1", optional = true }
+metricbeat = { version = "0.1", optional = true }
+packetbeat = { version = "0.1", optional = true }
+heartbeat = { version = "0.1", optional = true }
+auditbeat = { version = "0.1", optional = true }
+journalbeat = { version = "0.1", optional = true }
+functionbeat = { version = "0.1", optional = true }
+winlogbeat = { version = "0.1", optional = true }
+
+# Message Queues and Event Streaming
+kafka = { version = "0.9", optional = true }
+rabbitmq = { version = "0.8", optional = true }
+activemq = { version = "0.7", optional = true }
+artemis = { version = "0.6", optional = true }
+pulsar = { version = "0.5", optional = true }
+nats = { version = "0.4", optional = true }
+jetstream = { version = "0.3", optional = true }
+stan = { version = "0.2", optional = true }
+mqtt = { version = "0.1", optional = true }
+amqp = { version = "0.1", optional = true }
+stomp = { version = "0.1", optional = true }
+zeromq = { version = "0.1", optional = true }
+nanomsg = { version = "0.1", optional = true }
+zmq = { version = "0.1", optional = true }
+
+# CI/CD and Deployment
+jenkins = { version = "0.1", optional = true }
+gitlab = { version = "0.1", optional = true }
+github = { version = "0.1", optional = true }
+bitbucket = { version = "0.1", optional = true }
+azure-devops = { version = "0.1", optional = true }
+teamcity = { version = "0.1", optional = true }
+bamboo = { version = "0.1", optional = true }
+circleci = { version = "0.1", optional = true }
+travis-ci = { version = "0.1", optional = true }
+appveyor = { version = "0.1", optional = true }
+drone = { version = "0.1", optional = true }
+concourse = { version = "0.1", optional = true }
+argo = { version = "0.1", optional = true }
+tekton = { version = "0.1", optional = true }
+spinnaker = { version = "0.1", optional = true }
+octopus = { version = "0.1", optional = true }
+deployer = { version = "0.1", optional = true }
+capistrano = { version = "0.1", optional = true }
+fabric = { version = "0.1", optional = true }
+invoke = { version = "0.1", optional = true }
+
+# Security and Authentication
+vault = { version = "0.1", optional = true }
+consul = { version = "0.1", optional = true }
+etcd = { version = "0.1", optional = true }
+zookeeper = { version = "0.1", optional = true }
+nomad = { version = "0.1", optional = true }
+serf = { version = "0.1", optional = true }
+raft = { version = "0.1", optional = true }
+paxos = { version = "0.1", optional = true }
+byzantine = { version = "0.1", optional = true }
+pbft = { version = "0.1", optional = true }
+hotstuff = { version = "0.1", optional = true }
+tendermint = { version = "0.1", optional = true }
+cosmos = { version = "0.1", optional = true }
+polkadot = { version = "0.1", optional = true }
+substrate = { version = "0.1", optional = true }
+ethereum = { version = "0.1", optional = true }
+bitcoin = { version = "0.1", optional = true }
+cardano = { version = "0.1", optional = true }
+solana = { version = "0.1", optional = true }
+avalanche = { version = "0.1", optional = true }
+polygon = { version = "0.1", optional = true }
+binance = { version = "0.1", optional = true }
+chainlink = { version = "0.1", optional = true }
+uniswap = { version = "0.1", optional = true }
+aave = { version = "0.1", optional = true }
+compound = { version = "0.1", optional = true }
+makerdao = { version = "0.1", optional = true }
+dai = { version = "0.1", optional = true }
+usdc = { version = "0.1", optional = true }
+usdt = { version = "0.1", optional = true }
+wbtc = { version = "0.1", optional = true }
+weth = { version = "0.1", optional = true }
+
+# Testing and development
+tempfile = "3.8"
+assert_fs = "1.1"
+
+[dev-dependencies]
+tokio-test = "0.4"
+tempfile = "3.8"
+assert_fs = "1.1"
+mockall = "0.12"
+
+[[bin]]
+name = "hcl-deploy"
+path = "src/main.rs"
+
+[lib]
+name = "hcl_sdk"
+path = "src/lib.rs"
+
+[features]
+default = ["full"]
+full = ["aws", "azure", "gcp", "kubernetes", "ssh", "git", "docker", "database", "cache", "monitoring", "messaging", "cicd", "security", "blockchain"]
+aws = ["aws-config", "aws-sdk-s3", "aws-sdk-ec2", "aws-sdk-eks", "aws-sdk-iam", "aws-sdk-cloudformation", "aws-sdk-rds", "aws-sdk-lambda", "aws-sdk-vpc", "aws-sdk-autoscaling", "aws-sdk-elasticloadbalancing", "aws-sdk-elasticloadbalancingv2", "aws-sdk-route53", "aws-sdk-cloudwatch", "aws-sdk-sns", "aws-sdk-sqs", "aws-sdk-dynamodb", "aws-sdk-elasticache", "aws-sdk-redshift", "aws-sdk-ecs", "aws-sdk-ecr", "aws-sdk-apigateway", "aws-sdk-cognito", "aws-sdk-waf", "aws-sdk-wafv2", "aws-sdk-shield", "aws-sdk-guardduty", "aws-sdk-config", "aws-sdk-kms", "aws-sdk-secretsmanager", "aws-sdk-systemsmanager", "aws-sdk-cloudtrail", "aws-sdk-organizations", "aws-sdk-budgets", "aws-sdk-costexplorer", "aws-sdk-billingconductor"]
+azure = ["azure_identity", "azure_mgmt_compute", "azure_mgmt_network", "azure_mgmt_resources", "azure_mgmt_storage", "azure_mgmt_sql", "azure_mgmt_web", "azure_mgmt_containerinstance", "azure_mgmt_containerservice", "azure_mgmt_keyvault", "azure_mgmt_monitor", "azure_mgmt_applicationinsights", "azure_mgmt_cosmosdb", "azure_mgmt_eventgrid", "azure_mgmt_servicebus", "azure_mgmt_redis", "azure_mgmt_cdn", "azure_mgmt_trafficmanager", "azure_mgmt_dns", "azure_mgmt_apimanagement", "azure_mgmt_search", "azure_mgmt_databricks", "azure_mgmt_synapse", "azure_mgmt_machinelearning", "azure_mgmt_cognitiveservices", "azure_mgmt_iotcentral", "azure_mgmt_iotdeviceprovisioningservices", "azure_mgmt_media", "azure_mgmt_batch", "azure_mgmt_hdinsight", "azure_mgmt_databoxedge", "azure_mgmt_databox", "azure_mgmt_datashare", "azure_mgmt_purview", "azure_mgmt_dataprotection", "azure_mgmt_managedidentity", "azure_mgmt_policyinsights", "azure_mgmt_advisor", "azure_mgmt_costmanagement", "azure_mgmt_consumption", "azure_mgmt_billing", "azure_mgmt_subscription", "azure_mgmt_managementgroups", "azure_mgmt_authorization", "azure_mgmt_locks", "azure_mgmt_tags", "azure_mgmt_managementpartner", "azure_mgmt_managedservices", "azure_mgmt_marketplaceordering", "azure_mgmt_support", "azure_mgmt_reservations", "azure_mgmt_hybridcompute", "azure_mgmt_hybridkubernetes", "azure_mgmt_hybriddata", "azure_mgmt_hybridnetwork", "azure_mgmt_hybridconnectivity", "azure_mgmt_hybridcloud", "azure_mgmt_hybridcontainerservice"]
+gcp = ["google-cloud-storage", "google-cloud-compute", "google-cloud-resourcemanager", "google-cloud-iam", "google-cloud-sql", "google-cloud-functions", "google-cloud-run", "google-cloud-kubernetes", "google-cloud-datastore", "google-cloud-firestore", "google-cloud-bigquery", "google-cloud-pubsub", "google-cloud-logging", "google-cloud-monitoring", "google-cloud-trace", "google-cloud-errorreporting", "google-cloud-profiler", "google-cloud-dataproc", "google-cloud-dataflow", "google-cloud-composer", "google-cloud-aiplatform", "google-cloud-vision", "google-cloud-speech", "google-cloud-translate", "google-cloud-natural-language", "google-cloud-video-intelligence", "google-cloud-dialogflow", "google-cloud-texttospeech", "google-cloud-datacatalog", "google-cloud-datalabeling", "google-cloud-dataprep", "google-cloud-datastream", "google-cloud-dataplex", "google-cloud-datashare", "google-cloud-datapipeline"]
+kubernetes = ["k8s-openapi", "kube"]
+ssh = ["ssh2"]
+git = ["git2"]
+docker = ["bollard", "oci-distribution", "containerd-client", "docker-api", "container-runtime"]
+database = ["sqlx", "mongodb", "cassandra", "dynamodb", "cosmosdb", "firestore", "bigquery", "snowflake", "databricks", "redshift", "clickhouse", "influxdb", "timescaledb", "cockroachdb", "yugabyte", "vitess", "tidb", "oceanbase", "polardb", "aurora", "spanner", "bigtable", "datastore", "firebase", "supabase", "planetscale", "neon", "vercel-postgres", "railway", "render", "heroku-postgres", "heroku-redis", "heroku-mongo", "heroku-dynamo", "heroku-kafka", "heroku-elasticsearch", "heroku-opensearch", "heroku-influxdb", "heroku-timescaledb", "heroku-cockroachdb", "heroku-yugabyte", "heroku-vitess", "heroku-tidb", "heroku-oceanbase", "heroku-polardb", "heroku-aurora", "heroku-spanner", "heroku-bigtable", "heroku-datastore", "heroku-firebase", "heroku-supabase", "heroku-planetscale", "heroku-neon", "heroku-vercel-postgres", "heroku-railway", "heroku-render"]
+cache = ["redis", "memcached", "hazelcast", "ignite", "coherence", "infinispan", "ehcache", "caffeine", "guava", "cache2k", "jcache"]
+monitoring = ["prometheus", "opentelemetry", "opentelemetry-jaeger", "opentelemetry-zipkin", "opentelemetry-otlp", "jaeger-client", "zipkin", "datadog", "newrelic", "sentry", "rollbar", "bugsnag", "honeycomb", "lightstep", "wavefront", "dynatrace", "appdynamics", "splunk", "elastic-apm", "grafana", "kibana", "logstash", "fluentd", "beats", "filebeat", "metricbeat", "packetbeat", "heartbeat", "auditbeat", "journalbeat", "functionbeat", "winlogbeat"]
+messaging = ["kafka", "rabbitmq", "activemq", "artemis", "pulsar", "nats", "jetstream", "stan", "mqtt", "amqp", "stomp", "zeromq", "nanomsg", "zmq"]
+cicd = ["jenkins", "gitlab", "github", "bitbucket", "azure-devops", "teamcity", "bamboo", "circleci", "travis-ci", "appveyor", "drone", "concourse", "argo", "tekton", "spinnaker", "octopus", "deployer", "capistrano", "fabric", "invoke"]
+security = ["vault", "consul", "etcd", "zookeeper", "nomad", "serf", "raft", "paxos", "byzantine", "pbft", "hotstuff", "tendermint"]
+blockchain = ["cosmos", "polkadot", "substrate", "ethereum", "bitcoin", "cardano", "solana", "avalanche", "polygon", "binance", "chainlink", "uniswap", "aave", "compound", "makerdao", "dai", "usdc", "usdt", "wbtc", "weth"]
+
+monitoring = ["prometheus"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
